@@ -9,7 +9,7 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
     {
         listenOptions.UseHttps(httpsOptions =>
         {
-            var pemCert = X509Certificate2.CreateFromPemFile("cert.pem", "key.pem");
+            var pemCert = X509Certificate2.CreateFromPemFile("../../cert.pem", "../../key.pem");
             
             httpsOptions.ServerCertificate = new X509Certificate2(pemCert.Export(X509ContentType.Pkcs12));
             
